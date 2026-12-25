@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas</title>
+  <style>
+    :root {
+      --bg-top: #091526;
+      --bg-bottom: #132c4a;
+      --card-bg: rgba(14, 30, 51, 0.78);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent-red: #e11d48;
+      --accent-red-hover: #be123c;
+      --accent-gold: #fbbf24;
+      --accent-green: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b3b63 0%, var(--bg-top) 55%, #050b14 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Snowfall layer */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.85);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-12px) translateX(0);
+      }
+      50% {
+        transform: translateY(50vh) translateX(14px);
+      }
+      100% {
+        transform: translateY(105vh) translateX(-10px);
+      }
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .audio-toggle {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .audio-toggle:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 6px;
+      color: #ffffff;
+    }
+
+    h1 span {
+      color: var(--accent-gold);
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Santa Illustration */
+    .santa-wrap {
+      width: 170px;
+      height: 170px;
+      margin: 22px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .santa-wrap svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Gift Section */
+    .gift-section {
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .gift-box-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent-red), #be123c);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s ease;
+    }
+
+    .gift-box-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(225, 29, 72, 0.45);
+    }
+
+    .gift-box-btn:active {
+      transform: translateY(0);
+    }
+
+    .gift-box-btn.opened {
+      background: linear-gradient(135deg, var(--accent-green), #15803d);
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.3);
+    }
+
+    .gift-reveal {
+      display: none;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+      animation: popIn 0.35s ease;
+    }
+
+    .gift-reveal.visible {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .gift-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .gift-message {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: #ffffff;
+    }
+
+    .audio-status {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="top-bar">
+      <button type="button" class="audio-toggle" id="audioToggleBtn" aria-pressed="false">
+        Play Song
+      </button>
+    </div>
+
+    <h1>Merry <span>Christmas!</span></h1>
+    <p class="subtitle">Wishing you warmth, joy, and bright moments this holiday season.</p>
+
+    <!-- Clean SVG Santa -->
+    <div class="santa-wrap" role="img" aria-label="Friendly Santa Claus illustration">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Hat -->
+        <path d="M52 76C58 36 105 20 144 42C154 48 162 56 167 64L52 76Z" fill="#E11D48" />
+        <circle cx="168" cy="64" r="11" fill="#F8FAFC" />
+        <rect x="46" y="70" width="108" height="20" rx="10" fill="#F8FAFC" />
+
+        <!-- Face -->
+        <circle cx="100" cy="108" r="34" fill="#FCD5B5" />
+
+        <!-- Eyes & Cheeks -->
+        <circle cx="87" cy="102" r="3.5" fill="#1E293B" />
+        <circle cx="113" cy="102" r="3.5" fill="#1E293B" />
+        <circle cx="79" cy="111" r="5" fill="#FDA4AF" fill-opacity="0.65" />
+        <circle cx="121" cy="111" r="5" fill="#FDA4AF" fill-opacity="0.65" />
+
+        <!-- Nose -->
+        <circle cx="100" cy="108" r="5.5" fill="#F472B6" fill-opacity="0.75" />
+
+        <!-- Beard -->
+        <path
+          d="M64 114C64 148 80 168 100 168C120 168 136 148 136 114C127 121 115 123 100 123C85 123 73 121 64 114Z"
+          fill="#F8FAFC"
+        />
+        <!-- Smile -->
+        <path
+          d="M90 121C94 126 106 126 110 121"
+          stroke="#1E293B"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+
+    <!-- Gift Box & Audio Trigger -->
+    <section class="gift-section" aria-label="Holiday Gift">
+      <button type="button" class="gift-box-btn" id="openGiftBtn">
+        <span id="giftIcon">🎁</span>
+        <span id="giftBtnText">Open Your Gift</span>
+      </button>
+
+      <div class="gift-reveal" id="giftReveal">
+        <div class="gift-badge">Surprise Unlocked</div>
+        <p class="gift-message">
+          May your days be filled with peace, laughter, and everything you wished for!
+        </p>
+      </div>
+
+      <p class="audio-status" id="audioStatus">
+        Press "Open Your Gift" or "Play Song" to play <strong>song.mp3</strong>.
+      </p>
+    </section>
+  </main>
+
+  <!-- Place song.mp3 in the same folder as this HTML file -->
+  <audio id="christmasAudio" src="song.mp3" preload="auto"></audio>
+
+  <script>
+    const audio = document.getElementById("christmasAudio");
+    const openGiftBtn = document.getElementById("openGiftBtn");
+    const giftBtnText = document.getElementById("giftBtnText");
+    const giftIcon = document.getElementById("giftIcon");
+    const giftReveal = document.getElementById("giftReveal");
+    const audioToggleBtn = document.getElementById("audioToggleBtn");
+    const audioStatus = document.getElementById("audioStatus");
+
+    let giftOpened = false;
+
+    function syncAudioUI() {
+      const isPlaying = !audio.paused && !audio.ended;
+      audioToggleBtn.textContent = isPlaying ? "Pause Song" : "Play Song";
+      audioToggleBtn.setAttribute("aria-pressed", String(isPlaying));
+
+      if (isPlaying) {
+        audioStatus.textContent = "Playing song.mp3...";
+      }
+    }
+
+    async function playSong() {
+      try {
+        await audio.play();
+        syncAudioUI();
+      } catch (err) {
+        audioStatus.textContent =
+          "Could not play song.mp3 yet. Make sure song.mp3 is in the same folder as this HTML file.";
+      }
+    }
+
+    openGiftBtn.addEventListener("click", () => {
+      if (!giftOpened) {
+        giftOpened = true;
+        giftReveal.classList.add("visible");
+        openGiftBtn.classList.add("opened");
+        giftIcon.textContent = "✨";
+        giftBtnText.textContent = "Gift Opened";
+      }
+      playSong();
+    });
+
+    audioToggleBtn.addEventListener("click", async () => {
+      if (audio.paused) {
+        await playSong();
+      } else {
+        audio.pause();
+        syncAudioUI();
+        audioStatus.textContent = "Song paused.";
+      }
+    });
+
+    audio.addEventListener("play", syncAudioUI);
+    audio.addEventListener("pause", syncAudioUI);
+    audio.addEventListener("ended", () => {
+      syncAudioUI();
+      audioStatus.textContent = "Song finished. Press Play Song or Open Your Gift to replay.";
+    });
+    audio.addEventListener("error", () => {
+      audioStatus.textContent =
+        "File song.mp3 not found in this folder. Add song.mp3 next to this HTML file.";
+    });
+
+    // Subtle snowflakes
+    const snowLayer = document.getElementById("snowLayer");
+    const flakeCount = 26;
+
+    for (let i = 0; i < flakeCount; i++) {
+      const flake = document.createElement("div");
+      flake.className = "snowflake";
+      flake.textContent = "❄";
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.fontSize = `${10 + Math.random() * 12}px`;
+      flake.style.opacity = `${0.35 + Math.random() * 0.55}`;
+      flake.style.animationDuration = `${7 + Math.random() * 8}s`;
+      flake.style.animationDelay = `${Math.random() * 6}s`;
+      snowLayer.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
